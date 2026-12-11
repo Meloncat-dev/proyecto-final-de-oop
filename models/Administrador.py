@@ -5,4 +5,3 @@ class Administrador(Usuario):
         self.id = id
         self.nombre = nombre
         self.apellido = apellido
-        self.rol = rol
