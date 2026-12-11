@@ -1,6 +1,4 @@
-from models.Usuario import Usuario
-
-class Cliente(Usuario):
+class Cliente:
     def __init__(self, nombre: str, apellido: str, rut: str, telefono: str, id: int | None = None):
         self.id = id
         self.nombre = nombre

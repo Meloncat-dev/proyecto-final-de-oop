@@ -23,20 +23,22 @@ class UsuarioDAO:
             conn.close()
 
     @staticmethod
-    def obtener_por_id(id_usuario: int) -> Usuario | None:
+    def obtener_por_email(email: str) -> Usuario | None:
         conn = Database().get_connection()
         usuario = None
         try:
             cursor: Cursor = conn.cursor()
             cursor.execute(
-                "SELECT id_usuario, nombre, email, password FROM usuario WHERE id_usuario = ?",
-                (id_usuario,)
+                "SELECT id_usuario, nombre, email, rol, clave_hash FROM usuario WHERE email = ?",
+                (email,)
             )
             fila = cursor.fetchone()
             if fila:
                 usuario = Usuario(
                     nombre=fila["nombre"],
                     email=fila["email"],
+                    rol=fila["rol"],
+                    contra_hash=fila["clave_hash"],
                     id=fila["id_usuario"]
                 )
         except sqlite3.Error as e:
